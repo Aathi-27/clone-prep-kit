@@ -10,6 +10,9 @@ const viewports = [
 ];
 
 const outDir = path.join(process.cwd(), 'shots');
+// Live deploys serve from a sub-path (GitHub Pages project site), so navigate to
+// the full entry URL when BASE_URL is set instead of the origin root.
+const entry = process.env.BASE_URL ?? '/';
 
 test.beforeAll(() => {
   fs.mkdirSync(outDir, { recursive: true });
@@ -27,7 +30,7 @@ for (const viewport of viewports) {
     page.on('requestfailed', (request) => consoleIssues.push(`requestfailed: ${request.url()}`));
 
     await page.setViewportSize({ width: viewport.width, height: viewport.height });
-    await page.goto('/', { waitUntil: 'networkidle' });
+    await page.goto(entry, { waitUntil: 'networkidle' });
     await expect(page.getByRole('heading', { name: 'Clone Prep Kit' })).toBeVisible();
     await page.screenshot({ path: path.join(outDir, `${viewport.name}.png`), fullPage: true });
 
@@ -36,7 +39,7 @@ for (const viewport of viewports) {
 }
 
 test('every visible button has an accessible name', async ({ page }) => {
-  await page.goto('/', { waitUntil: 'networkidle' });
+  await page.goto(entry, { waitUntil: 'networkidle' });
   const unnamed = await page.$$eval('button', (nodes) =>
     nodes
       .filter((node) => (node.textContent ?? '').trim() === '' && (node.getAttribute('aria-label') ?? '') === '')
