@@ -1,0 +1,25 @@
+{
+  "name": "clone-prep-kit",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "fidelity": "playwright test",
+    "diff": "node scripts/diff.mjs"
+  },
+  "dependencies": {
+    "next": "^15.1.6",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.1",
+    "@types/node": "^22.10.5",
+    "@types/react": "^19.0.7",
+    "@types/react-dom": "^19.0.3",
+    "pixelmatch": "6.0.0",
+    "pngjs": "7.0.0",
+    "typescript": "^5.7.3"
+  }
+}
