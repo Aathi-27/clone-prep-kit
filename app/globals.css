@@ -1,0 +1,71 @@
+/* Design tokens. Original values, authored for this kit. */
+:root {
+  --bg: #f7f8fa;
+  --surface: #ffffff;
+  --surface-2: #f1f3f7;
+  --border: #dfe3ea;
+  --text: #14181f;
+  --text-muted: #5b6577;
+  --accent: #2b5cff;
+  --accent-weak: #e8edff;
+  --danger: #c0392b;
+  --success: #1e7f4f;
+  --warning: #a86b00;
+
+  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px;
+  --space-5: 24px; --space-6: 32px; --space-7: 48px;
+
+  --radius-1: 6px; --radius-2: 10px; --radius-3: 16px;
+
+  --shadow-1: 0 1px 2px rgba(16, 24, 40, 0.06);
+  --shadow-2: 0 4px 12px rgba(16, 24, 40, 0.08);
+  --shadow-3: 0 18px 40px rgba(16, 24, 40, 0.16);
+
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, monospace;
+
+  --text-xs: 12px; --text-sm: 13px; --text-md: 15px; --text-lg: 18px; --text-xl: 24px; --text-2xl: 32px;
+  --leading-tight: 1.2; --leading-normal: 1.55;
+
+  --focus: 0 0 0 3px rgba(43, 92, 255, 0.35);
+  --motion-fast: 120ms; --motion-base: 180ms;
+}
+
+[data-theme="dark"] {
+  --bg: #0d1117;
+  --surface: #161b23;
+  --surface-2: #1d232d;
+  --border: #2b333f;
+  --text: #e8ecf3;
+  --text-muted: #9aa6b8;
+  --accent: #6d8dff;
+  --accent-weak: #1c2540;
+  --danger: #ff6b5e;
+  --success: #3ecf8e;
+  --warning: #e0a33a;
+  --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-2: 0 4px 12px rgba(0, 0, 0, 0.45);
+  --shadow-3: 0 18px 40px rgba(0, 0, 0, 0.55);
+  --focus: 0 0 0 3px rgba(109, 141, 255, 0.45);
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: var(--text-md);
+  line-height: var(--leading-normal);
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--accent); }
+:focus-visible { outline: none; box-shadow: var(--focus); border-radius: var(--radius-1); }
+
+.kit-shell { max-width: 1080px; margin: 0 auto; padding: var(--space-6) var(--space-4) var(--space-7); }
+.kit-grid { display: grid; gap: var(--space-4); grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+.kit-section { margin-top: var(--space-6); }
+.kit-row { display: flex; gap: var(--space-2); flex-wrap: wrap; align-items: center; }
+.kit-footer { margin-top: var(--space-7); padding-top: var(--space-4); border-top: 1px solid var(--border); color: var(--text-muted); font-size: var(--text-sm); }
+.mono { font-family: var(--font-mono); font-size: var(--text-xs); }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
